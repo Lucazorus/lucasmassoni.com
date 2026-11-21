@@ -14,7 +14,6 @@ import {
   animate,
 } from "framer-motion";
 import { useInView } from "react-intersection-observer";
-import { Analytics } from "@vercel/analytics/react";
 import { Linkedin, Instagram, ArrowUpRight, ArrowDown, ArrowLeft, ArrowRight, Check, Database, Clapperboard } from "lucide-react";
 
 import PipelineViz from "./PipelineViz";
@@ -556,8 +555,6 @@ export default function HomePage() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <Analytics />
-
       <AnimatePresence>
         {phase === "gate" && <Gate key="gate" t={t} lang={lang} onToggleLang={toggleLang} onChoose={enterSite} />}
       </AnimatePresence>

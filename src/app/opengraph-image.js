@@ -8,6 +8,8 @@ import { join } from "node:path";
 export const alt = "Lucas Massoni, Expert Salesforce, Revenue Cloud & Tableau";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+// Calculé une fois à la construction du site (export en pages fixes)
+export const dynamic = "force-static";
 
 const C = {
   bg: "#0b1412",

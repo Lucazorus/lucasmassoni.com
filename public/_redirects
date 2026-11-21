@@ -1,0 +1,5 @@
+# Repris de next.config.mjs (Vercel). 307 = temporaire, 308 = permanent.
+# Lien court à partager : lucasmassoni.com/instagram
+/instagram https://www.instagram.com/ca_compte_/ 307
+/creation /?vue=creation 307
+/guides/facturation-electronique-salesforce-sap-comment-se-preparer /guides/facturation-electronique-obligatoire-salesforce-erp 308

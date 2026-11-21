@@ -1,5 +1,8 @@
 import { guides, SITE_URL } from "../content/guides";
 
+// Calculé une fois à la construction du site (export en pages fixes)
+export const dynamic = "force-static";
+
 export default function sitemap() {
   const latest = guides.reduce((m, g) => (g.updated > m ? g.updated : m), guides[0]?.updated || "2026-01-01");
   return [
