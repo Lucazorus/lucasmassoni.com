@@ -3,15 +3,14 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Instagram } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import RiveLogo from "./RiveLogo";
 
 const EASE = [0.22, 1, 0.36, 1];
 
 // Barre de navigation partagée (accueil et guides).
 // `items` : [{ href, label }]. `onToggleLang` absent = pas de sélecteur de langue.
-// `onHome` : sur l'accueil, le logo ramène à l'écran d'entrée au lieu de recharger la page.
-export default function SiteNav({ t, lang = "fr", onToggleLang, items, contactHref = "#contact", onHome }) {
+export default function SiteNav({ t, lang = "fr", onToggleLang, items, contactHref = "#contact" }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -33,7 +32,7 @@ export default function SiteNav({ t, lang = "fr", onToggleLang, items, contactHr
     <>
       <header className={`nav${scrolled ? " is-scrolled" : ""}`}>
         <div className="container nav-inner">
-          <Link href="/" className="brand" onClick={(e) => { closeMenu(); if (onHome) { e.preventDefault(); onHome(); } }}>
+          <Link href="/" className="brand" onClick={closeMenu}>
             <RiveLogo className="brand-logo" />
             <span className="brand-name">{t.name}</span>
             <span className="brand-sep" aria-hidden="true" />
@@ -54,9 +53,6 @@ export default function SiteNav({ t, lang = "fr", onToggleLang, items, contactHr
                 <span className={lang === "en" ? "is-current" : ""}>EN</span>
               </button>
             )}
-            <a href="https://www.instagram.com/ca_compte_/" className="nav-icon" target="_blank" rel="noopener noreferrer" aria-label={t.contact.instagram} title={t.contact.instagram}>
-              <Instagram size={18} />
-            </a>
             <a href={contactHref} className="btn btn-primary btn-sm nav-contact">{t.nav.contact}</a>
             <button
               type="button"
@@ -88,7 +84,6 @@ export default function SiteNav({ t, lang = "fr", onToggleLang, items, contactHr
                 <a key={item.href} href={item.href} className="mobile-link" onClick={closeMenu}>{item.label}</a>
               ))}
               <a href={contactHref} className="mobile-link" onClick={closeMenu}>{t.nav.contact}</a>
-              <a href="https://www.instagram.com/ca_compte_/" target="_blank" rel="noopener noreferrer" className="mobile-link">{t.contact.instagram}</a>
             </div>
           </motion.nav>
         )}

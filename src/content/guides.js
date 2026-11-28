@@ -9,8 +9,8 @@ export const AUTHOR = {
   name: "Lucas Massoni",
   url: SITE_URL,
   linkedin: "https://www.linkedin.com/in/lucas-massoni/",
-  jobTitle: "Expert Salesforce, Revenue Cloud & Tableau",
-  bio: "Consultant indépendant, expert Salesforce, Revenue Cloud et Tableau. Il intervient du cadrage à la mise en production : devis et facturation, migration de données, intégrations avec l'ERP et tableaux de bord.",
+  jobTitle: "Expert CRM, applications métier et data visualisation",
+  bio: "Consultant indépendant, expert CRM, applications métier et data visualisation. Il reprend les données, construit l'application dont le métier a besoin, puis va jusqu'aux devis, aux factures et aux tableaux de bord. Salesforce est l'un de ses outils.",
 };
 
 const D = "2026-10-19";

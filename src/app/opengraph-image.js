@@ -5,7 +5,7 @@ import { join } from "node:path";
 // Image de partage (LinkedIn, X, messageries), dans la direction artistique
 // du site : fond vert-noir, Archivo semi-étendue, sauge et ambre.
 
-export const alt = "Lucas Massoni, Expert Salesforce, Revenue Cloud & Tableau";
+export const alt = "Lucas Massoni, expert CRM, applications métier et data visualisation";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 // Calculé une fois à la construction du site (export en pages fixes)
@@ -76,15 +76,15 @@ export default async function Image() {
 
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", fontFamily: "Archivo", fontWeight: 500, fontSize: 22, color: C.sageBright, marginBottom: 20 }}>
-              Consultant indépendant
+              Expert CRM, applications métier et data visualisation
             </div>
-            {["Expert Salesforce,", "Revenue Cloud", "& Tableau."].map((t) => (
-              <div key={t} style={{ display: "flex", fontFamily: "Archivo Display", fontSize: 58, lineHeight: 1.04, letterSpacing: -1.6, color: C.ink }}>
+            {["Votre métier,", "votre application."].map((t) => (
+              <div key={t} style={{ display: "flex", fontFamily: "Archivo Display", fontSize: 60, lineHeight: 1.04, letterSpacing: -1.6, color: C.ink }}>
                 {t}
               </div>
             ))}
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 30, maxWidth: 600 }}>
-              {["Revenue Cloud", "CPQ", "Tableau", "Data Migration"].map((t) => (
+              {["CRM", "Applications métier", "Devis et factures", "Data visualisation"].map((t) => (
                 <div
                   key={t}
                   style={{
