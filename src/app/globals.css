@@ -242,13 +242,17 @@ p { margin: 0; }
   background: var(--bg) url(/film/d/000.webp) center / cover no-repeat;
 }
 @media (max-aspect-ratio: 17/20) { .film-sticky { background-image: url(/film/m/000.webp); } }
-/* Haut du film fondu dans le fond : les noms de secteurs collés au bord de la
-   première image ne dépassent plus, coupés, sous la barre de navigation. */
+/* Voile en haut du film : les noms de secteurs collés au bord des premières
+   images ne dépassent plus, coupés, sous la barre de navigation. ScrollFilm
+   l'efface (--film-veil) une fois ces noms sortis du cadre. */
 .film-sticky::before {
   content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: max(15%, 96px); pointer-events: none;
   background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 45%, rgba(11, 20, 18, 0) 100%);
+  opacity: var(--film-veil, 1);
 }
-@media (max-aspect-ratio: 17/20) { .film-sticky::before { display: none; } }
+@media (max-aspect-ratio: 17/20) {
+  .film-sticky::before { height: 20%; background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 62%, rgba(11, 20, 18, 0) 100%); }
+}
 .film-canvas, .film-traits { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .film-traits { z-index: 1; pointer-events: none; overflow: visible; }
 .film-trait { --trait: var(--sage-bright); }

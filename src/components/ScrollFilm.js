@@ -144,7 +144,7 @@ export default function ScrollFilm({ film, hero }) {
     const toScreen = (p) => [ox + p[0] * IW * scale, oy + p[1] * IH * scale];
 
     // --- Position de défilement → image visée
-    let target = 0, u = 0, heroOut = 0, shown = -1, needDraw = true, raf = 0;
+    let target = 0, u = 0, heroOut = 0, shown = -1, needDraw = true, raf = 0, veil = -1;
     const measure = () => {
       const r = wrap.getBoundingClientRect();
       const vh = window.innerHeight;
@@ -200,6 +200,11 @@ export default function ScrollFilm({ film, hero }) {
         }
       }
       needDraw = false;
+      // Voile en haut de la scène (CSS --film-veil) : il cache les noms de
+      // secteurs collés au bord des premières images, puis s'efface quand ils
+      // sont sortis du cadre, pour ne rien masquer au milieu du film.
+      const v = Math.round((1 - smooth(30, 40, shown)) * 100) / 100;
+      if (v !== veil) { veil = v; sticky.style.setProperty("--film-veil", v); }
       const sr = sticky.getBoundingClientRect();
       const lines = svg.querySelectorAll(":scope > g");
       filmRef.current.moments.forEach((m, i) => {
